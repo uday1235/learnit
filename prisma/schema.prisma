@@ -1,0 +1,35 @@
+// Prisma schema — NEET Physics Compendium
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Unit {
+  id          Int       @id @default(autoincrement())
+  slug        String    @unique
+  label       String
+  title       String
+  eyebrow     String
+  group       String
+  order       Int
+  contentHtml String
+  problems    Problem[]
+
+  @@index([group, order])
+}
+
+model Problem {
+  id       Int    @id @default(autoincrement())
+  order    Int
+  question String
+  answer   String
+  unit     Unit   @relation(fields: [unitId], references: [id], onDelete: Cascade)
+  unitId   Int
+
+  @@index([unitId])
+}
