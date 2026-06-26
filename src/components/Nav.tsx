@@ -12,6 +12,7 @@ export default function Nav() {
         </Link>
         <nav className="flex items-center gap-5 text-sm">
           <Link href="/" className="text-slate-200 hover:text-white">Units</Link>
+          <Link href="/search" className="text-slate-200 hover:text-white">Search</Link>
           <Link href="/n/master-formula-sheet" className="text-slate-200 hover:text-white">
             Formula Sheet
           </Link>
